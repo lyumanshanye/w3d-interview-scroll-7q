@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Web3DBench · 面试全链路核心问答长页</title>
+  <style>
+  :root {
+    --bg: #f7f7f4;
+    --card: #ffffff;
+    --ink: #15202b;
+    --muted: #566575;
+    --line: #e2e4dc;
+    --teal: #0f766e;
+    --teal-bg: #eef8f6;
+    --blue: #1d4ed8;
+    --amber-bg: #fffbeb;
+    --amber-bd: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.62; font-size: 15px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: #edf2f7; color: #0f5156; padding: 1px 6px; border-radius: 4px; font-size: 0.9em;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(21, 32, 43, 0.96); backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--teal); color: #fff;
+  }
+  .topbar-inner {
+    max-width: 1220px; margin: 0 auto; padding: 10px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-size: 14.5px; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: #2dd4bf; display: inline-block; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-links a {
+    color: #cbd5e1; text-decoration: none; font-size: 12.5px; font-weight: 600;
+    padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.07);
+    transition: all 0.15s;
+  }
+  .nav-links a:hover { background: var(--teal); color: #fff; }
+  .container { max-width: 1220px; margin: 0 auto; padding: 26px 20px 64px; }
+  .hero {
+    background: linear-gradient(135deg, #122230 0%, #163e42 100%);
+    color: #f8fafc; border-radius: 16px; padding: 30px 32px; margin-bottom: 26px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  }
+  .eyebrow { color: #5eead4; font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hero h1 { margin: 8px 0 10px; font-size: 28px; line-height: 1.3; }
+  .hero-sub { margin: 0 0 20px; color: #cbd5e1; font-size: 15px; max-width: 980px; }
+  .hero-sub code { background: rgba(255,255,255,0.14); color: #99f6e4; }
+  .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 860px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .kpi-num { display: block; font-size: 20px; font-weight: 800; color: #5eead4; font-variant-numeric: tabular-nums; }
+  .kpi-lbl { font-size: 12px; color: #cbd5e1; }
+
+  .sec {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px 26px; margin-bottom: 22px; scroll-margin-top: 68px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+  }
+  .sec-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .q-num {
+    flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px;
+    background: var(--teal); color: #fff; font-weight: 800; font-size: 16px;
+    display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .sec h2 { margin: 0 0 4px; font-size: 20px; color: #0f172a; }
+  .sec-lead { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  .flow-row { display: flex; align-items: stretch; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .flow-step {
+    flex: 1; min-width: 220px; background: var(--teal-bg); border: 1px solid #bce3de;
+    border-radius: 10px; padding: 10px 13px; font-size: 13.5px;
+  }
+  .flow-step strong { display: block; color: #0f5156; margin-bottom: 3px; }
+  .flow-step span { color: #334155; font-size: 13px; }
+  .flow-arrow { display: flex; align-items: center; font-weight: 800; color: var(--teal); font-size: 18px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 920px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .box {
+    background: #fcfcfb; border: 1px solid var(--line); border-radius: 11px; padding: 15px 17px;
+  }
+  .box h3 { margin: 0 0 10px; font-size: 15.5px; color: #0f172a; }
+  .box ul, .box ol { margin: 0; padding-left: 19px; }
+  .box li { margin-bottom: 7px; font-size: 14px; color: #273444; }
+  .bad-ex {
+    background: #fef2f2; border-left: 3px solid #ef4444; padding: 9px 12px;
+    border-radius: 0 8px 8px 0; font-size: 13.5px; margin-bottom: 10px; color: #7f1d1d;
+  }
+  .good-ex {
+    background: #ecfdf5; border-left: 3px solid #10b981; padding: 9px 12px;
+    border-radius: 0 8px 8px 0; font-size: 13.5px; color: #064e3b;
+  }
+  .clean-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .clean-tbl th, .clean-tbl td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .clean-tbl th { background: #f1f5f9; color: #334155; font-weight: 700; }
+  .tag-up {
+    display: inline-block; background: #dcfce7; color: #166534; font-weight: 700;
+    padding: 1px 7px; border-radius: 999px; font-size: 12px;
+  }
+  .tier-card { border-top: 3px solid var(--teal); }
+  .tier-badge {
+    display: inline-block; background: var(--teal-bg); color: var(--teal);
+    font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
+  }
+  .shot-Showcase {
+    margin-top: 16px; background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 14px 16px;
+  }
+  .shot-title { font-size: 13.5px; font-weight: 700; margin-bottom: 10px; color: #99f6e4; }
+  .shot-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 920px) { .shot-grid { grid-template-columns: repeat(2, 1fr); } }
+  .shot-grid figure {
+    margin: 0; background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+    overflow: hidden; cursor: zoom-in; transition: transform 0.12s;
+  }
+  .shot-grid figure:hover { transform: translateY(-2px); border-color: #2dd4bf; }
+  .shot-grid img { width: 100%; height: 125px; object-fit: cover; display: block; }
+  .shot-grid figcaption { padding: 6px 8px; font-size: 11.5px; color: #cbd5e1; text-align: center; }
+
+  .insight-callout {
+    margin-top: 12px; background: var(--amber-bg); border: 1px solid var(--amber-bd);
+    border-radius: 9px; padding: 10px 13px; font-size: 13.5px; color: #78350f;
+  }
+  .links-bar {
+    margin-top: 16px; padding-top: 13px; border-top: 1px dashed var(--line);
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13.5px;
+  }
+  .links-bar a {
+    background: #0f172a; color: #fff; text-decoration: none; padding: 6px 12px;
+    border-radius: 8px; font-weight: 600; font-size: 13px;
+  }
+  .links-bar a:hover { background: var(--teal); }
+  #imgModal {
+    position: fixed; inset: 0; z-index: 9999; background: rgba(10, 15, 26, 0.9);
+    display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+  }
+  #imgModal img { max-width: 94vw; max-height: 84vh; border-radius: 8px; border: 1px solid #475569; }
+</style>
+</head>
+<body>
+  <div id="lockScreen" style="position:fixed;inset:0;z-index:20000;background:#0b101b;color:#e6eefb;display:flex;align-items:center;justify-content:center;padding:24px;">
+    <div style="max-width:460px;width:100%;background:#131c2e;border:1px solid #283a5e;border-radius:14px;padding:26px;">
+      <strong style="font-size:18px;display:block;margin-bottom:8px;" id="lockTitle">正在本地解密面试长页…</strong>
+      <p style="color:#94a3b8;font-size:13px;margin:0 0 14px;" id="lockDesc">请使用带 <code>#k=...</code> 的完整链接访问。</p>
+      <div id="lockForm" style="display:none;gap:8px;">
+        <input id="keyIn" placeholder="粘贴密钥…" style="flex:1;padding:8px 10px;border-radius:7px;border:1px solid #334973;background:#070b14;color:#fff;" />
+        <button id="keyBtn" style="background:#0f766e;color:#fff;border:none;border-radius:7px;padding:8px 14px;font-weight:700;cursor:pointer;">解锁</button>
+      </div>
+    </div>
+  </div>
+  <div id="imgModal" onclick="this.style.display='none'">
+    <div id="imgCap" style="color:#e2e8f0;font-weight:700;margin-bottom:10px;"></div>
+    <img id="imgBig" src="" alt="preview" />
+  </div>
+  <div id="docRoot" style="display:none;"></div>
+  <script>
+    window.openImg = function(src, cap) {
+      document.getElementById('imgBig').src = src;
+      document.getElementById('imgCap').textContent = cap || '';
+      document.getElementById('imgModal').style.display = 'flex';
+    };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('imgModal').style.display = 'none'; });
+    (async function() {
+      function ext(s) { const m = String(s||'').match(/(?:[#?&](?:k|key)=|^)([0-9a-fA-F]{64})/); return m ? m[1].toLowerCase() : ''; }
+      function h2b(h) { const a = new Uint8Array(h.length/2); for (let i=0;i<a.length;i++) a[i]=parseInt(h.substr(i*2,2),16); return a; }
+      function b2b(b) { const s = atob(b), a = new Uint8Array(s.length); for (let i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a; }
+      async function unlock(k) {
+        if (!k || k.length !== 64) {
+          document.getElementById('lockTitle').textContent = '🔒 需要访问密钥';
+          document.getElementById('lockForm').style.display = 'flex';
+          return;
+        }
+        try {
+          const r = await fetch('./data/doc.enc.json', { cache: 'no-cache' });
+          const enc = await r.json();
+          const ck = await crypto.subtle.importKey('raw', h2b(k), { name: 'AES-GCM' }, false, ['decrypt']);
+          const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b2b(enc.iv) }, ck, b2b(enc.ct));
+          const obj = JSON.parse(new TextDecoder().decode(pt));
+          document.getElementById('docRoot').innerHTML = obj.html;
+          document.getElementById('docRoot').style.display = 'block';
+          document.getElementById('lockScreen').style.display = 'none';
+          try { sessionStorage.setItem('w3d_scroll_k', k); } catch (_) {}
+        } catch (e) {
+          document.getElementById('lockTitle').textContent = '❌ 密钥不匹配';
+          document.getElementById('lockForm').style.display = 'flex';
+        }
+      }
+      document.getElementById('keyBtn').onclick = () => unlock(ext(document.getElementById('keyIn').value));
+      let k = ext(location.hash) || ext(location.search);
+      if (!k) { try { k = ext(sessionStorage.getItem('w3d_scroll_k')); } catch (_) {} }
+      await unlock(k);
+    })();
+  </script>
+</body>
+</html>
